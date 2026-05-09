@@ -1,0 +1,575 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Fredoka+One&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.root{font-family:'Nunito',sans-serif;background:linear-gradient(150deg,#0d0a2e,#1a0a38 55%,#0a200e);min-height:100vh;color:#fff;overflow:hidden;position:relative}
+.deco{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.slide{position:relative;z-index:1;display:none;flex-direction:column;padding:20px 24px 12px;min-height:100vh;animation:sIn .42s cubic-bezier(.34,1.5,.64,1)}
+.slide.on{display:flex}
+@keyframes sIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.badge{font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;padding:5px 13px;border-radius:20px;color:#fff}
+.timer{background:rgba(237,147,177,.18);border:1px solid rgba(237,147,177,.38);color:#ed93b1;font-size:12px;font-weight:800;padding:5px 12px;border-radius:20px}
+.ctr{font-size:12px;color:rgba(255,255,255,.55);font-weight:700}
+.stitle{font-family:'Fredoka One',sans-serif;font-size:30px;line-height:1.1;margin-bottom:4px;background:linear-gradient(135deg,#c9b3f5,#ed93b1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ssub{font-size:13px;color:rgba(255,255,255,.55);font-weight:600;margin-bottom:12px}
+.full{flex:1;display:flex;flex-direction:column;gap:11px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 15px}
+.clbl{font-size:9px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:5px;opacity:.65}
+.ctxt{font-size:12px;color:rgba(255,255,255,.6);line-height:1.65;font-weight:600}
+.fact{border-radius:12px;padding:10px 13px;display:flex;align-items:flex-start;gap:9px;background:rgba(201,179,245,.1);border:1px solid rgba(201,179,245,.28)}
+.fi{font-size:18px;flex-shrink:0}
+.ft{font-size:12px;font-weight:700;color:#c9b3f5;line-height:1.5}
+.ft strong{color:#fff;font-size:13px;display:block;margin-bottom:1px}
+.dots{display:flex;gap:5px;align-items:center;justify-content:center;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s;cursor:pointer;flex-shrink:0;border:none}
+.dot.active{background:#ed93b1;width:18px;border-radius:4px}
+.dot.done{background:rgba(237,147,177,.45)}
+.navs{display:flex;gap:9px;justify-content:center;margin-top:10px}
+.nb{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:8px 20px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:#fff;cursor:pointer;transition:all .2s}
+.nb:hover{background:rgba(237,147,177,.2);border-color:#ed93b1}
+.nb.pri{border-color:transparent}
+.nb.pri:hover{transform:scale(1.04)}
+.big-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px}
+.big-title{font-family:'Fredoka One',sans-serif;font-size:40px;line-height:1.05;background:linear-gradient(135deg,#c9b3f5,#ed93b1 50%,#f5c475);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fu .6s ease both}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.big-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:700;max-width:360px;animation:fu .6s .1s ease both;opacity:0;animation-fill-mode:both}
+.tpill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:50px;padding:8px 17px;font-size:13px;font-weight:700;animation:fu .6s .22s ease both;opacity:0;animation-fill-mode:both}
+.mrow{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;animation:fu .6s .32s ease both;opacity:0;animation-fill-mode:both}
+.meta{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:rgba(255,255,255,.55)}
+.mdot{width:7px;height:7px;border-radius:50%}
+.sbtn{border:none;border-radius:50px;padding:12px 32px;font-family:'Fredoka One',sans-serif;font-size:18px;color:#fff;cursor:pointer;animation:fu .6s .44s ease both;opacity:0;animation-fill-mode:both;transition:transform .18s}
+.sbtn:hover{transform:scale(1.04)}
+.ci{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.ci:last-child{border:none}
+.ici{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px;font-weight:800}
+/* example cards */
+.ex-card{border-radius:12px;padding:12px 15px;border:1px solid;margin-bottom:0}
+.ex-quote{font-size:14px;font-weight:800;line-height:1.5;margin-bottom:5px}
+.ex-label{font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;opacity:.7}
+/* tabs */
+.stab{padding:6px 14px;border-radius:50px;font-size:11px;font-weight:800;border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.55);cursor:pointer;transition:all .2s;white-space:nowrap}
+.stab.on{color:#fff;border-color:transparent}
+/* spotter game */
+.spotter-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:13px;padding:12px 14px;margin-bottom:8px}
+.spotter-sentence{font-size:14px;font-weight:700;color:#fff;line-height:1.5;margin-bottom:8px}
+.spotter-btns{display:flex;gap:8px}
+.spbtn{flex:1;padding:9px;border-radius:10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:900;cursor:pointer;border:2px solid;transition:all .2s}
+.spbtn:hover{filter:brightness(1.15)}
+.spbtn-s{background:rgba(201,179,245,.15);border-color:#c9b3f5;color:#c9b3f5}
+.spbtn-m{background:rgba(237,147,177,.15);border-color:#ed93b1;color:#ed93b1}
+.spbtn-n{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.55)}
+.spbtn.correct-ans{background:rgba(29,158,117,.2);border-color:#1d9e75;color:#5dcaa5}
+.spbtn.wrong-ans{background:rgba(226,75,74,.15);border-color:#e24b4a;color:#f09595}
+/* writer */
+.write-input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;padding:10px 12px;resize:none;line-height:1.5}
+.write-input:focus{outline:none;border-color:#c9b3f5}
+.write-input::placeholder{color:rgba(255,255,255,.3)}
+.written-entry{background:rgba(201,179,245,.08);border:1px solid rgba(201,179,245,.25);border-radius:11px;padding:10px 13px;margin-bottom:6px;font-size:13px;font-weight:700;color:#fff;line-height:1.5}
+.written-entry .we-label{font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+/* quiz */
+.qbtn{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.13);border-radius:13px;padding:12px 8px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:#fff;cursor:pointer;text-align:center;transition:all .18s;width:100%}
+.qbtn:hover{background:rgba(255,255,255,.13);transform:scale(1.02)}
+.qbtn.correct{background:rgba(29,158,117,.2);border-color:#1d9e75;color:#5dcaa5}
+.qbtn.wrong{background:rgba(226,75,74,.18);border-color:#e24b4a;color:#f09595}
+.qfb{text-align:center;font-size:16px;font-weight:900;margin-top:12px;min-height:24px}
+.tcg{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:350px;animation:fu .6s .26s ease both;opacity:0;animation-fill-mode:both}
+.tc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:11px;text-align:center}
+.tcl{font-size:11px;font-weight:700;color:rgba(255,255,255,.55)}
+.tcv{font-size:13px;font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:50px;padding:3px 10px;font-size:11px;font-weight:800;margin:2px}
+</style>
+
+<h2 class="sr-only">5th Grade ELA — Similes and Metaphors: identify, compare, and write original similes and metaphors — interactive 60-minute lesson</h2>
+
+<div class="root">
+<div class="deco" style="width:260px;height:260px;background:rgba(201,179,245,.07);top:-55px;right:-55px"></div>
+<div class="deco" style="width:180px;height:180px;background:rgba(237,147,177,.06);bottom:50px;left:-45px"></div>
+<div class="deco" style="width:130px;height:130px;background:rgba(245,196,117,.05);top:38%;right:8px"></div>
+
+<!-- SLIDE 0: TITLE -->
+<div class="slide on" id="sl-0">
+  <div class="topbar">
+    <span class="badge" style="background:linear-gradient(135deg,#6b2fa0,#3b1060)">5th Grade ELA</span>
+    <span class="timer">60 min lesson</span>
+  </div>
+  <div class="big-wrap">
+    <div style="display:flex;gap:14px;align-items:center;animation:fu .5s ease both;font-size:44px">🌙 ✨ 🦁</div>
+    <div class="big-title">Similes &amp; Metaphors!</div>
+    <div class="big-sub">Paint vivid pictures with words — learn to identify, compare and write your own original similes and metaphors!</div>
+    <div class="tpill">
+      <div style="width:28px;height:28px;background:linear-gradient(135deg,#6b2fa0,#3b1060);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">✍️</div>
+      Hi! I'm your ELA guide. Let's make language come alive!
+    </div>
+    <div class="mrow">
+      <div class="meta"><div class="mdot" style="background:#c9b3f5"></div>What are they?</div>
+      <div class="meta"><div class="mdot" style="background:#ed93b1"></div>Spot the difference</div>
+      <div class="meta"><div class="mdot" style="background:#f5c475"></div>Examples explorer</div>
+      <div class="meta"><div class="mdot" style="background:#5dcaa5"></div>Write your own + Quiz</div>
+    </div>
+    <button class="sbtn" style="background:linear-gradient(135deg,#6b2fa0,#3b1060)" onclick="go(1)">Let's Begin! ✍️</button>
+  </div>
+  <div class="dots" id="d0"></div>
+</div>
+
+<!-- SLIDE 1: LESSON PLAN -->
+<div class="slide" id="sl-1">
+  <div class="topbar"><span class="badge" style="background:#6b2fa0">Lesson Plan</span><span class="ctr" id="c1"></span><span class="timer">60 min</span></div>
+  <div class="stitle">Today's Word Journey</div>
+  <div class="ssub">Our 60-minute adventure through figurative language 🗺️</div>
+  <div class="full">
+    <div class="card" style="flex:1">
+      <div class="ci"><div class="ici" style="background:rgba(201,179,245,.2);color:#c9b3f5">✓</div><div><div style="font-size:13px;font-weight:700">What is figurative language? Why writers use it</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:600">0–8 min</div></div></div>
+      <div class="ci"><div class="ici" style="background:rgba(237,147,177,.2);color:#ed93b1">→</div><div><div style="font-size:13px;font-weight:700">What is a simile? Definition + examples</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:600">8–18 min</div></div></div>
+      <div class="ci"><div class="ici" style="background:rgba(245,196,117,.2);color:#f5c475">○</div><div><div style="font-size:13px;font-weight:700">What is a metaphor? Definition + examples</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:600">18–28 min</div></div></div>
+      <div class="ci"><div class="ici" style="background:rgba(93,202,165,.2);color:#5dcaa5">○</div><div><div style="font-size:13px;font-weight:700">Simile vs Metaphor — the key difference</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:600">28–38 min</div></div></div>
+      <div class="ci"><div class="ici" style="background:rgba(201,179,245,.2);color:#c9b3f5">○</div><div><div style="font-size:13px;font-weight:700">Spot it! Identify similes &amp; metaphors in sentences</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:600">38–48 min</div></div></div>
+      <div class="ci" style="border:none"><div class="ici" style="background:rgba(237,147,177,.2);color:#ed93b1">○</div><div><div style="font-size:13px;font-weight:700">Write your own! + Quiz</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:600">48–60 min</div></div></div>
+    </div>
+    <div class="g2" style="flex:none">
+      <div class="fact"><div class="fi">💡</div><div class="ft"><strong>What is figurative language?</strong>Words used in creative, non-literal ways to paint vivid pictures and express ideas more powerfully than plain language!</div></div>
+      <div class="fact" style="background:rgba(237,147,177,.1);border-color:rgba(237,147,177,.28)"><div class="fi">🎨</div><div class="ft" style="color:#ed93b1"><strong>Why writers use it!</strong>Similes and metaphors make writing more imaginative, emotional and memorable. They help readers picture and feel what is being described.</div></div>
+    </div>
+  </div>
+  <div class="dots" id="d1"></div>
+  <div class="navs"><button class="nb" onclick="go(0)">← Back</button><button class="nb pri" style="background:linear-gradient(135deg,#6b2fa0,#3b1060)" onclick="go(2)">Next →</button></div>
+</div>
+
+<!-- SLIDE 2: WHAT IS A SIMILE -->
+<div class="slide" id="sl-2">
+  <div class="topbar"><span class="badge" style="background:#6b2fa0">Similes</span><span class="ctr" id="c2"></span></div>
+  <div class="stitle">What is a Simile? 🌙</div>
+  <div class="ssub">A comparison using the words "like" or "as"</div>
+  <div class="full">
+    <div class="card">
+      <div class="clbl" style="color:#c9b3f5">The definition</div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 10px">
+        <div style="background:rgba(201,179,245,.15);border:1px solid #c9b3f598;border-radius:12px;padding:10px 16px;font-family:'Fredoka One',sans-serif;font-size:16px;color:#c9b3f5">A simile compares two different things using <span style="color:#f5c475">"like"</span> or <span style="color:#f5c475">"as"</span></div>
+      </div>
+      <div class="ctxt">It says one thing is <span style="font-weight:900;color:#c9b3f5">similar to</span> another — but doesn't say they ARE the same thing. The words "like" or "as" are the giveaway clues!</div>
+    </div>
+    <!-- formula -->
+    <div class="card" style="flex:none">
+      <div class="clbl" style="color:#f5c475">The formula</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <span style="background:rgba(201,179,245,.15);border:1px solid #c9b3f555;border-radius:8px;padding:6px 12px;font-family:'Fredoka One',sans-serif;font-size:14px;color:#c9b3f5">Thing A</span>
+        <span style="background:rgba(245,196,117,.2);border:1px solid #f5c47555;border-radius:8px;padding:6px 12px;font-family:'Fredoka One',sans-serif;font-size:14px;color:#f5c475">like / as … as</span>
+        <span style="background:rgba(237,147,177,.15);border:1px solid #ed93b155;border-radius:8px;padding:6px 12px;font-family:'Fredoka One',sans-serif;font-size:14px;color:#ed93b1">Thing B</span>
+      </div>
+    </div>
+    <!-- examples -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="clbl" style="color:#c9b3f5">Examples of similes</div>
+      <div class="ex-card" style="background:rgba(201,179,245,.1);border-color:#c9b3f555">
+        <div class="ex-label" style="color:#c9b3f5">Simile with "like"</div>
+        <div class="ex-quote">Her smile was <span style="color:#f5c475">like</span> sunshine on a rainy day.</div>
+        <div class="ctxt">Smile compared to sunshine using "like" — we picture warmth and happiness.</div>
+      </div>
+      <div class="ex-card" style="background:rgba(237,147,177,.1);border-color:#ed93b155">
+        <div class="ex-label" style="color:#ed93b1">Simile with "as…as"</div>
+        <div class="ex-quote">The brave soldier was <span style="color:#f5c475">as brave as</span> a lion.</div>
+        <div class="ctxt">The soldier is compared to a lion using "as…as" — we imagine courage and strength.</div>
+      </div>
+      <div class="ex-card" style="background:rgba(245,196,117,.08);border-color:#f5c47555">
+        <div class="ex-label" style="color:#f5c475">Simile in a story</div>
+        <div class="ex-quote">The stars sparkled <span style="color:#f5c475">like</span> diamonds scattered across the night sky.</div>
+        <div class="ctxt">Stars are compared to diamonds — we picture bright, tiny, precious points of light.</div>
+      </div>
+    </div>
+    <div class="fact" style="flex:none"><div class="fi">⭐</div><div class="ft"><strong>Spot the clue word!</strong>If you see <span style="color:#f5c475">"like"</span> or <span style="color:#f5c475">"as"</span> in a comparison between two different things — it's a SIMILE!</div></div>
+  </div>
+  <div class="dots" id="d2"></div>
+  <div class="navs"><button class="nb" onclick="go(1)">← Back</button><button class="nb pri" style="background:linear-gradient(135deg,#993556,#4b1528)" onclick="go(3)">Metaphors →</button></div>
+</div>
+
+<!-- SLIDE 3: WHAT IS A METAPHOR -->
+<div class="slide" id="sl-3">
+  <div class="topbar"><span class="badge" style="background:#993556">Metaphors</span><span class="ctr" id="c3"></span></div>
+  <div class="stitle">What is a Metaphor? 🦁</div>
+  <div class="ssub">A comparison that says one thing IS another thing — no "like" or "as"!</div>
+  <div class="full">
+    <div class="card">
+      <div class="clbl" style="color:#ed93b1">The definition</div>
+      <div style="background:rgba(237,147,177,.15);border:1px solid #ed93b198;border-radius:12px;padding:10px 16px;margin:8px 0 10px;font-family:'Fredoka One',sans-serif;font-size:16px;color:#ed93b1">A metaphor says one thing <span style="color:#f5c475">IS</span> another — it's a direct comparison with no "like" or "as"</div>
+      <div class="ctxt">A metaphor is bolder and stronger than a simile. It doesn't say something is <em>similar to</em> something else — it says it <span style="font-weight:900;color:#ed93b1">actually IS</span> that thing, creating a powerful image.</div>
+    </div>
+    <div class="card" style="flex:none">
+      <div class="clbl" style="color:#f5c475">The formula</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <span style="background:rgba(237,147,177,.15);border:1px solid #ed93b155;border-radius:8px;padding:6px 12px;font-family:'Fredoka One',sans-serif;font-size:14px;color:#ed93b1">Thing A</span>
+        <span style="background:rgba(245,196,117,.2);border:1px solid #f5c47555;border-radius:8px;padding:6px 12px;font-family:'Fredoka One',sans-serif;font-size:14px;color:#f5c475">is / was / are</span>
+        <span style="background:rgba(201,179,245,.15);border:1px solid #c9b3f555;border-radius:8px;padding:6px 12px;font-family:'Fredoka One',sans-serif;font-size:14px;color:#c9b3f5">Thing B</span>
+        <span style="font-size:12px;color:rgba(255,255,255,.35);font-weight:700">(no "like" or "as"!)</span>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="clbl" style="color:#ed93b1">Examples of metaphors</div>
+      <div class="ex-card" style="background:rgba(237,147,177,.1);border-color:#ed93b155">
+        <div class="ex-label" style="color:#ed93b1">Simple metaphor</div>
+        <div class="ex-quote">Life <span style="color:#f5c475">is</span> a rollercoaster.</div>
+        <div class="ctxt">Life is NOT literally a rollercoaster — but saying it IS one powerfully expresses that life has exciting highs and scary lows.</div>
+      </div>
+      <div class="ex-card" style="background:rgba(201,179,245,.1);border-color:#c9b3f555">
+        <div class="ex-label" style="color:#c9b3f5">Strong metaphor</div>
+        <div class="ex-quote">The classroom <span style="color:#f5c475">was</span> a zoo.</div>
+        <div class="ctxt">The students weren't literally animals — but calling the room a zoo instantly shows it was noisy and chaotic.</div>
+      </div>
+      <div class="ex-card" style="background:rgba(245,196,117,.08);border-color:#f5c47555">
+        <div class="ex-label" style="color:#f5c475">Metaphor in writing</div>
+        <div class="ex-quote">The night sky <span style="color:#f5c475">was</span> a black velvet blanket dotted with silver pins.</div>
+        <div class="ctxt">The sky IS described as a blanket — we feel the softness and depth of a dark night sky vividly.</div>
+      </div>
+    </div>
+    <div class="fact" style="flex:none"><div class="fi">🦁</div><div class="ft"><strong>No "like" or "as"!</strong>If the comparison uses "is", "was", "are" or directly calls something something else — it's a METAPHOR. It makes a direct equation between two things.</div></div>
+  </div>
+  <div class="dots" id="d3"></div>
+  <div class="navs"><button class="nb" onclick="go(2)">← Back</button><button class="nb pri" style="background:linear-gradient(135deg,#0f6e56,#04342c)" onclick="go(4)">Compare them →</button></div>
+</div>
+
+<!-- SLIDE 4: SIMILE VS METAPHOR -->
+<div class="slide" id="sl-4">
+  <div class="topbar"><span class="badge" style="background:#0f6e56">Compare</span><span class="ctr" id="c4"></span></div>
+  <div class="stitle">Simile vs Metaphor ⚖️</div>
+  <div class="ssub">Same idea — different strength. See them side by side!</div>
+  <div class="full">
+    <!-- side by side comparison -->
+    <div class="g2" style="flex:none">
+      <div class="card" style="border-top:3px solid #c9b3f5;border-radius:0 0 14px 14px">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:18px;color:#c9b3f5;margin-bottom:8px">🌙 Simile</div>
+        <div class="ctxt" style="margin-bottom:8px">Uses <span style="color:#f5c475;font-weight:900">"like"</span> or <span style="color:#f5c475;font-weight:900">"as"</span> to compare</div>
+        <div style="font-size:12px;font-weight:700;color:#fff;font-style:italic;margin-bottom:4px">"She is <span style="color:#f5c475">like</span> a ray of sunshine."</div>
+        <div style="font-size:12px;font-weight:700;color:#fff;font-style:italic;margin-bottom:4px">"He ran <span style="color:#f5c475">as fast as</span> the wind."</div>
+        <div style="font-size:12px;font-weight:700;color:#fff;font-style:italic">"The dog was <span style="color:#f5c475">as quiet as</span> a mouse."</div>
+      </div>
+      <div class="card" style="border-top:3px solid #ed93b1;border-radius:0 0 14px 14px">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:18px;color:#ed93b1;margin-bottom:8px">🦁 Metaphor</div>
+        <div class="ctxt" style="margin-bottom:8px">Says one thing <span style="color:#f5c475;font-weight:900">IS</span> another — directly</div>
+        <div style="font-size:12px;font-weight:700;color:#fff;font-style:italic;margin-bottom:4px">"She <span style="color:#f5c475">is</span> a ray of sunshine."</div>
+        <div style="font-size:12px;font-weight:700;color:#fff;font-style:italic;margin-bottom:4px">"He <span style="color:#f5c475">is</span> the wind."</div>
+        <div style="font-size:12px;font-weight:700;color:#fff;font-style:italic">"The dog <span style="color:#f5c475">was</span> a mouse."</div>
+      </div>
+    </div>
+    <!-- tab explorer -->
+    <div class="card" style="flex:1">
+      <div class="clbl" style="color:#f5c475;margin-bottom:10px">More side-by-side pairs — tap to switch</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="pairTabs"></div>
+      <div id="pairBody"></div>
+    </div>
+    <div class="fact" style="flex:none">
+      <div class="fi">💡</div>
+      <div class="ft"><strong>The key difference!</strong>Simile = says something is <em>like/as</em> something else (indirect). Metaphor = says something <em>IS</em> something else (direct). Both create vivid images!</div>
+    </div>
+  </div>
+  <div class="dots" id="d4"></div>
+  <div class="navs"><button class="nb" onclick="go(3)">← Back</button><button class="nb pri" style="background:linear-gradient(135deg,#854f0b,#412402)" onclick="go(5)">Spot It! →</button></div>
+</div>
+
+<!-- SLIDE 5: SPOT IT GAME -->
+<div class="slide" id="sl-5">
+  <div class="topbar"><span class="badge" style="background:#854f0b">Spot It!</span><span class="ctr" id="c5"></span></div>
+  <div class="stitle">Spot the Figure of Speech! 🎮</div>
+  <div class="ssub">Read each sentence — is it a Simile, Metaphor, or Neither?</div>
+  <div class="full">
+    <div style="display:flex;flex-direction:column;gap:8px;flex:1" id="spotterList"></div>
+    <div style="text-align:center;font-size:13px;font-weight:800;min-height:20px;color:rgba(255,255,255,.55)" id="spotterScore"></div>
+    <div style="text-align:center"><button class="nb" onclick="resetSpotter()" style="font-size:12px;padding:6px 16px">Try Again</button></div>
+    <div class="fact" style="flex:none"><div class="fi">🧠</div><div class="ft"><strong>Quick check!</strong>See "like" or "as" in a comparison? → Simile. One thing called another thing directly? → Metaphor. Just a regular sentence? → Neither!</div></div>
+  </div>
+  <div class="dots" id="d5"></div>
+  <div class="navs"><button class="nb" onclick="go(4)">← Back</button><button class="nb pri" style="background:linear-gradient(135deg,#185fa5,#042c53)" onclick="go(6)">Write Your Own! →</button></div>
+</div>
+
+<!-- SLIDE 6: WRITE YOUR OWN -->
+<div class="slide" id="sl-6">
+  <div class="topbar"><span class="badge" style="background:#185fa5">Write!</span><span class="ctr" id="c6"></span></div>
+  <div class="stitle">Write Your Own! ✍️</div>
+  <div class="ssub">Create 3 original similes AND 3 original metaphors — use your imagination!</div>
+  <div class="full">
+    <div style="display:flex;gap:6px;margin-bottom:4px">
+      <button class="stab on" id="wtab-s" onclick="switchWriter('s',this)" style="background:#6b2fa0;border-color:#6b2fa0">🌙 My Similes</button>
+      <button class="stab" id="wtab-m" onclick="switchWriter('m',this)">🦁 My Metaphors</button>
+    </div>
+    <div id="writerBody" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+  <div class="dots" id="d6"></div>
+  <div class="navs"><button class="nb" onclick="go(5)">← Back</button><button class="nb pri" style="background:linear-gradient(135deg,#a32d2d,#501313)" onclick="go(7)">Final Quiz! 🎯</button></div>
+</div>
+
+<!-- SLIDE 7: QUIZ -->
+<div class="slide" id="sl-7">
+  <div class="topbar"><span class="badge" style="background:#a32d2d">Final Quiz!</span><span class="ctr" id="c7"></span></div>
+  <div class="stitle">Test Your Skills! 🎯</div>
+  <div style="font-size:12px;color:rgba(255,255,255,.55);font-weight:700;margin-bottom:4px" id="qProg">Question 1 of 7</div>
+  <div class="full" style="justify-content:center">
+    <div id="qPassage" style="margin-bottom:4px"></div>
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;font-family:'Fredoka One',sans-serif;font-size:17px;text-align:center;line-height:1.35;min-height:66px;display:flex;align-items:center;justify-content:center" id="qText"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="qOpts"></div>
+    <div class="qfb" id="qFb"></div>
+    <div style="display:flex;justify-content:center;margin-top:8px"><button class="nb pri" id="nqBtn" onclick="nextQ()" style="display:none;background:linear-gradient(135deg,#6b2fa0,#3b1060)">Next Question →</button></div>
+  </div>
+  <div class="dots" id="d7"></div>
+  <div class="navs"><button class="nb" onclick="go(6)">← Back</button></div>
+</div>
+
+<!-- SLIDE 8: COMPLETE -->
+<div class="slide" id="sl-8">
+  <div class="topbar"><span class="badge" style="background:#1d9e75">Complete!</span><span class="ctr" id="c8"></span></div>
+  <div class="big-wrap">
+    <div style="font-size:58px;animation:fu .5s ease both">🏆</div>
+    <div class="big-title" style="font-size:36px">Word Artist!</div>
+    <div class="big-sub">Amazing! You can now identify, compare and write your own similes and metaphors like a real author!</div>
+    <div class="tcg">
+      <div class="tc"><div style="font-size:18px;margin-bottom:3px">🌙</div><div class="tcl">Similes mastered</div><div class="tcv" style="color:#c9b3f5">3 written</div></div>
+      <div class="tc"><div style="font-size:18px;margin-bottom:3px">🦁</div><div class="tcl">Metaphors mastered</div><div class="tcv" style="color:#ed93b1">3 written</div></div>
+      <div class="tc"><div style="font-size:18px;margin-bottom:3px">🎮</div><div class="tcl">Spot It game</div><div class="tcv" style="color:#f5c475">Complete!</div></div>
+      <div class="tc"><div style="font-size:18px;margin-bottom:3px">🎯</div><div class="tcl">Quiz score</div><div class="tcv" style="color:#f09595" id="finalScore">—</div></div>
+    </div>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);font-weight:700;text-align:center;max-width:330px;animation:fu .6s .42s ease both;opacity:0;animation-fill-mode:both">Remember: <span style="color:#c9b3f5;font-weight:900">Simile = like/as</span> · <span style="color:#ed93b1;font-weight:900">Metaphor = IS something directly</span></div>
+    <button class="sbtn" style="background:linear-gradient(135deg,#6b2fa0,#3b1060);animation-delay:.5s" onclick="restartAll()">Start Over 🔄</button>
+  </div>
+  <div class="dots" id="d8"></div>
+</div>
+
+</div>
+
+<script>
+const TOTAL=9;
+let cur=0,qIdx=0,qScore=0,qAns=false,activeWriter='s',spotterDone=0;
+let similes=['','',''],metaphors=['','',''];
+
+const pairData=[
+  {label:'School',s:'The test was as hard as climbing a mountain.',m:'The test was a mountain I had to climb.'},
+  {label:'Nature',s:'The river flowed like silver ribbon through the valley.',m:'The river was a silver ribbon through the valley.'},
+  {label:'Feelings',s:'Her anger burned like a fire inside her chest.',m:'Her anger was a fire burning in her chest.'},
+  {label:'Weather',s:'The wind screamed like a frightened child.',m:'The wind was a frightened child screaming through the trees.'},
+];
+
+const spotterData=[
+  {sent:'Her voice was as smooth as melted chocolate.',type:'simile',why:'Compares voice to chocolate using "as...as" — simile keyword!'},
+  {sent:'The old man was a walking encyclopedia.',type:'metaphor',why:'Directly says the man IS an encyclopedia — no "like/as".'},
+  {sent:'The children played loudly in the park.',type:'neither',why:'No comparison is made — this is a plain, literal sentence.'},
+  {sent:'Time flew like an arrow.',type:'simile',why:'Compares time to an arrow using "like" — simile!'},
+  {sent:'The world is a stage and we are all players.',type:'metaphor',why:'World directly called a stage, people called players — metaphor!'},
+  {sent:'My brother ate his dinner quickly.',type:'neither',why:'No figurative comparison — this is a straightforward statement.'},
+  {sent:'The news hit him like a thunderbolt.',type:'simile',why:'News compared to a thunderbolt using "like" — simile!'},
+  {sent:'Life is a journey with no map.',type:'metaphor',why:'Life directly called a journey — no "like" or "as" — metaphor!'},
+];
+
+const questions=[
+  {q:'Which sentence is a SIMILE?',opts:['The moon was a silver coin.','He ran as fast as a cheetah.','The classroom was chaos.','Her eyes were stars.'],ans:1,explain:'"As fast as a cheetah" uses the word "as" to compare — that makes it a simile. The others are all metaphors.'},
+  {q:'Which sentence is a METAPHOR?',opts:['The stars shone like diamonds.','She was as quiet as a mouse.','The teacher was a guiding lighthouse.','His shoes squeaked like a mouse.'],ans:2,explain:'"The teacher was a guiding lighthouse" directly says the teacher IS a lighthouse — no like or as. That is a metaphor.'},
+  {q:'What word is the KEY clue that a sentence contains a simile?',opts:['is / was','very / quite','like / as','the / a'],ans:2,explain:'"Like" or "as" are the clue words for similes. They signal that a comparison is being made indirectly: "as brave as a lion" or "like a ray of sunshine."'},
+  {q:'"The wind was a howling wolf in the night." What type is this?',opts:['Simile','Metaphor','Alliteration','Rhyme'],ans:1,explain:'The wind is directly called "a howling wolf" — no "like" or "as" is used. This is a metaphor: the wind IS a wolf.',pass:'The wind was a howling wolf in the night.'},
+  {q:'A simile says one thing is _____ another. A metaphor says one thing _____ another.',opts:['the same as / is similar to','like / is','better than / worse than','always / never'],ans:1,explain:'A simile says one thing is LIKE (similar to) another using "like" or "as." A metaphor says one thing IS another — directly, with no comparing words.'},
+  {q:'Which of the following is the BEST original metaphor about the ocean?',opts:['The ocean was as blue as the sky.','The ocean looked very blue today.','The ocean was a roaring beast, hungry for ships.','The ocean moved slowly and calmly.'],ans:2,explain:'"The ocean was a roaring beast" directly calls the ocean a beast — powerful, vivid, no "like/as." This is a strong original metaphor that creates a dramatic image.'},
+  {q:'"Her laugh was like music floating through the air." What makes this a simile?',opts:['It describes a laugh','It uses the word "like" to compare laugh to music','It mentions music','It uses the word "air"'],ans:1,explain:'The word "like" is the key — it makes an indirect comparison between the laugh and music. Remove "like" and make it direct ("Her laugh was music") and it becomes a metaphor!'},
+];
+
+function go(n){
+  document.getElementById('sl-'+cur).classList.remove('on');
+  cur=n;
+  document.getElementById('sl-'+n).classList.add('on');
+  updateDots();
+  if(n===4)initPairs();
+  if(n===5)initSpotter();
+  if(n===6)initWriter();
+  if(n===7)renderQ();
+}
+
+function makeDots(){
+  for(let s=0;s<TOTAL;s++){
+    const el=document.getElementById('d'+s);if(!el)continue;
+    for(let i=0;i<TOTAL;i++){
+      const d=document.createElement('button');d.className='dot'+(i===s?' active':i<s?' done':'');
+      d.onclick=(x=>()=>go(x))(i);el.appendChild(d);
+    }
+  }
+  for(let s=1;s<TOTAL;s++){const el=document.getElementById('c'+s);if(el)el.textContent=(s+1)+' / '+TOTAL;}
+}
+
+function updateDots(){
+  for(let s=0;s<TOTAL;s++){
+    const el=document.getElementById('d'+s);if(!el)continue;
+    el.querySelectorAll('.dot').forEach((d,i)=>{d.className='dot'+(i===s?' active':i<s?' done':'');});
+  }
+}
+
+function initPairs(){
+  const tabs=document.getElementById('pairTabs');
+  if(tabs.dataset.init){return;}
+  tabs.dataset.init='1';
+  pairData.forEach((p,i)=>{
+    const b=document.createElement('button');
+    b.className='stab'+(i===0?' on':'');
+    if(i===0){b.style.background='#6b2fa0';b.style.borderColor='#6b2fa0';}
+    b.textContent=p.label;
+    b.onclick=()=>{
+      document.querySelectorAll('#pairTabs .stab').forEach(t=>{t.classList.remove('on');t.style.background='';t.style.borderColor='';});
+      b.classList.add('on');b.style.background='#6b2fa0';b.style.borderColor='#6b2fa0';
+      showPair(i);
+    };
+    tabs.appendChild(b);
+  });
+  showPair(0);
+}
+
+function showPair(i){
+  const p=pairData[i];
+  document.getElementById('pairBody').innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="ex-card" style="background:rgba(201,179,245,.1);border-color:#c9b3f555">
+        <div class="ex-label" style="color:#c9b3f5">🌙 Simile</div>
+        <div class="ex-quote" style="font-size:15px">"${p.s}"</div>
+        <div class="ctxt">Uses <span style="color:#f5c475;font-weight:900">like/as</span> — indirect comparison</div>
+      </div>
+      <div class="ex-card" style="background:rgba(237,147,177,.1);border-color:#ed93b155">
+        <div class="ex-label" style="color:#ed93b1">🦁 Metaphor</div>
+        <div class="ex-quote" style="font-size:15px">"${p.m}"</div>
+        <div class="ctxt">No like/as — <span style="color:#f5c475;font-weight:900">direct</span> statement, bolder image</div>
+      </div>
+    </div>`;
+}
+
+let spotterAnswered={};
+function initSpotter(){
+  const list=document.getElementById('spotterList');
+  if(list.dataset.init)return;
+  list.dataset.init='1';
+  spotterDone=0;
+  spotterData.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='spotter-item';div.id='sp-'+i;
+    div.innerHTML=`<div class="spotter-sentence">"${item.sent}"</div>
+      <div class="spotter-btns">
+        <button class="spbtn spbtn-s" onclick="answerSpotter(${i},'simile')">🌙 Simile</button>
+        <button class="spbtn spbtn-m" onclick="answerSpotter(${i},'metaphor')">🦁 Metaphor</button>
+        <button class="spbtn spbtn-n" onclick="answerSpotter(${i},'neither')">❓ Neither</button>
+      </div>
+      <div id="sp-fb-${i}" style="font-size:11px;font-weight:700;margin-top:6px;min-height:16px"></div>`;
+    list.appendChild(div);
+  });
+}
+
+function answerSpotter(i,choice){
+  if(spotterAnswered[i])return;
+  spotterAnswered[i]=true;
+  const item=spotterData[i];
+  const correct=choice===item.type;
+  const btns=document.querySelectorAll(`#sp-${i} .spbtn`);
+  btns.forEach(b=>{
+    const t=b.textContent.toLowerCase().includes('simile')?'simile':b.textContent.toLowerCase().includes('metaphor')?'metaphor':'neither';
+    if(t===item.type)b.classList.add('correct-ans');
+    else if(t===choice&&!correct)b.classList.add('wrong-ans');
+    b.style.cursor='default';
+  });
+  const fb=document.getElementById('sp-fb-'+i);
+  fb.textContent=(correct?'✅ Correct! ':'❌ Not quite — ')+item.why;
+  fb.style.color=correct?'#5dcaa5':'#f09595';
+  if(correct)spotterDone++;
+  const total=Object.keys(spotterAnswered).length;
+  if(total===spotterData.length){
+    document.getElementById('spotterScore').textContent=`You got ${spotterDone}/${spotterData.length} correct! 🎉`;
+    document.getElementById('spotterScore').style.color=spotterDone>=6?'#5dcaa5':'#f5c475';
+  }
+}
+
+function resetSpotter(){
+  spotterAnswered={};spotterDone=0;
+  const list=document.getElementById('spotterList');list.innerHTML='';
+  delete list.dataset.init;
+  document.getElementById('spotterScore').textContent='';
+  initSpotter();
+}
+
+function initWriter(){
+  switchWriter(activeWriter,document.getElementById('wtab-'+activeWriter));
+}
+
+function switchWriter(mode,btn){
+  activeWriter=mode;
+  document.querySelectorAll('#sl-6 .stab').forEach(t=>{t.classList.remove('on');t.style.background='';t.style.borderColor='';});
+  btn.classList.add('on');btn.style.background='#6b2fa0';btn.style.borderColor='#6b2fa0';
+  renderWriter(mode);
+}
+
+function renderWriter(mode){
+  const body=document.getElementById('writerBody');
+  const isSim=mode==='s';
+  const arr=isSim?similes:metaphors;
+  const col=isSim?'#c9b3f5':'#ed93b1';
+  const icon=isSim?'🌙':'🦁';
+  const hint=isSim?'e.g. "The moon was as bright as a lantern."':'e.g. "The moon was a silver coin in the sky."';
+  const formula=isSim?'[Thing] + like/as + [Thing]  →  e.g. "as brave as a lion"':'[Thing] + is/was + [Thing]  →  e.g. "The city is a jungle"';
+  body.innerHTML=`
+    <div class="card" style="border-left:3px solid ${col};border-radius:0 12px 12px 0;flex:none">
+      <div class="clbl" style="color:${col}">${icon} How to write a ${isSim?'simile':'metaphor'}</div>
+      <div style="font-family:'Fredoka One',sans-serif;font-size:13px;color:${col};margin-bottom:4px">${formula}</div>
+      <div class="ctxt">Think of two very different things that share a quality. Compare them ${isSim?'using "like" or "as"':'directly — say one thing IS the other'}. Make it vivid and surprising!</div>
+    </div>
+    ${[0,1,2].map(i=>`
+    <div class="card" style="flex:none">
+      <div class="clbl" style="color:${col}">${icon} ${isSim?'Simile':'Metaphor'} ${i+1} of 3</div>
+      <textarea class="write-input" id="wi-${i}" rows="2" placeholder="${hint}" oninput="saveWrite('${mode}',${i},this.value)">${arr[i]}</textarea>
+      ${arr[i].length>5?`<div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px">✅</span><span style="font-size:12px;color:#5dcaa5;font-weight:700">Great ${isSim?'simile':'metaphor'}! Keep it up.</span></div>`:''}
+    </div>`).join('')}
+    <div class="fact" style="flex:none;background:rgba(${isSim?'201,179,245':'237,147,177'},.1);border-color:rgba(${isSim?'201,179,245':'237,147,177'},.28)">
+      <div class="fi">💡</div>
+      <div class="ft" style="color:${col}"><strong>Starter ideas for ${isSim?'similes':'metaphors'}:</strong> Try comparing emotions, weather, animals, school, sports, or nature. Think: what does this thing remind me of? What do they have in common?</div>
+    </div>`;
+}
+
+function saveWrite(mode,i,val){
+  if(mode==='s')similes[i]=val;else metaphors[i]=val;
+}
+
+function renderQ(){
+  if(qIdx>=questions.length){
+    document.getElementById('qText').textContent='Quiz complete!';
+    document.getElementById('qOpts').innerHTML='';
+    document.getElementById('qFb').textContent='Score: '+qScore+'/'+questions.length+' — Word artist!';
+    document.getElementById('qFb').style.color='#5dcaa5';
+    document.getElementById('nqBtn').style.display='none';
+    document.getElementById('finalScore').textContent=qScore+'/'+questions.length;
+    setTimeout(()=>go(8),2200);return;
+  }
+  const q=questions[qIdx];
+  document.getElementById('qProg').textContent='Question '+(qIdx+1)+' of '+questions.length;
+  const pass=document.getElementById('qPassage');
+  if(q.pass){pass.innerHTML=`<div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 13px;font-size:13px;font-weight:700;color:rgba(255,255,255,.85);font-style:italic;margin-bottom:6px">"${q.pass}"</div>`;}
+  else pass.innerHTML='';
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qFb').textContent='';
+  document.getElementById('nqBtn').style.display='none';
+  qAns=false;
+  const el=document.getElementById('qOpts');el.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='qbtn';b.textContent=o;
+    b.onclick=()=>ansQ(i,b);el.appendChild(b);
+  });
+}
+
+function ansQ(i,btn){
+  if(qAns)return;qAns=true;
+  const q=questions[qIdx];
+  document.querySelectorAll('.qbtn')[q.ans].classList.add('correct');
+  const fb=document.getElementById('qFb');
+  if(i===q.ans){qScore++;fb.textContent='⭐ Correct! Great work!';fb.style.color='#5dcaa5';}
+  else{btn.classList.add('wrong');fb.textContent='❌ Not quite — check the green answer!';fb.style.color='#f09595';}
+  document.getElementById('nqBtn').style.display='inline-flex';
+}
+
+function nextQ(){qIdx++;renderQ();}
+
+function restartAll(){
+  qIdx=0;qScore=0;qAns=false;spotterAnswered={};spotterDone=0;
+  similes=['','',''];metaphors=['','',''];activeWriter='s';
+  const sl=document.getElementById('spotterList');if(sl){sl.innerHTML='';delete sl.dataset.init;}
+  const pt=document.getElementById('pairTabs');if(pt){pt.innerHTML='';delete pt.dataset.init;}
+  go(0);
+}
+
+makeDots();
+</script>
